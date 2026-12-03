@@ -61,8 +61,8 @@ cv.addEventListener('pointerdown',e=>{
  if(state=='cres'){cresTap(x,y);return}
  if(state=='menu'){menuTap(x,y);return}
  if(state=='intro'){introT=Math.min(introT,.01);return}
- if(state=='over'){if(x>=W/2-100&&x<=W/2+100&&y>=444&&y<=488){copyReport();return}if(performance.now()-overAt>800)start();return}
- if(state=='mode'){for(let i=0;i<3;i++){const bx=(W-850)/2+i*290;if(x>=bx&&x<=bx+270&&y>=170&&y<=320){setMode(i+1);return}}return}
+ if(state=='over'){if(x>=24&&x<=144&&y>=456&&y<=496){sfx('click');state=CAMP?'camp':DAILY?'daily':'menu';return}if(x>=W/2-100&&x<=W/2+100&&y>=444&&y<=488){copyReport();return}if(performance.now()-overAt>800)start();return}
+ if(state=='mode'){if(x>=24&&x<=144&&y>=456&&y<=496){sfx('click');modeBack();return}for(let i=0;i<3;i++){const bx=(W-850)/2+i*290;if(x>=bx&&x<=bx+270&&y>=170&&y<=320){setMode(i+1);return}}return}
  if(state=='select'){if(x>=10&&x<=100&&y>=70&&y<=98){state='mode';return}
   {const q=selLay();for(let i=0;i<CHARS.length;i++){const bx=q.x0+i*(q.cw+q.g);if(x>=bx&&x<=bx+q.cw&&y>=100&&y<=430){pickChar(i);return}}}return}
  if(state=='levelup'){if(lvlT>0)return;
@@ -100,12 +100,13 @@ const CHARS=[
 const PREV=CHARS.map(c=>({...c,x:0,y:0,fx:1,fy:0,ph:0,hit:0,flash:0,down:false,weapon:'pistol'}));
 function cx0(p){return NH==1?(W-451)/2:(p.i?W-461:10)}
 function togglePause(){if(state=='play'){state='pause';joy=[null,null]}else if(state=='pause')state='play'}
+function modeBack(){state=CAMP?'camp':DAILY?'daily':'menu'}
 function setMode(m){sfx('click');campSel=false;mode=m;sel=[];cur=0;state='select'}
 function pickChar(n){if(sel.includes(n))return;if(!unlocked(n)){tryUnlock(n);return}sel.push(n);sfx('click');
  if(sel.length>=(mode==1?1:2))start();else{cur=0;while(sel.includes(cur))cur++}}
 function menuKey(e){const c=e.code;
  if(state=='menu'){if(c=='KeyO'){setBack='menu';state='settings'}else if(c=='KeyU')state='upg';else if(c=='KeyT')state='stats';else if(c=='KeyS'){CAMP=null;DAILY=null;state='mode'}else if(c=='KeyD')state='daily';else enterCamp()}
- else if(state=='mode'){const m={Digit1:1,Digit2:2,Digit3:3,Numpad1:1,Numpad2:2,Numpad3:3}[c];if(m)setMode(m)}
+ else if(state=='mode'){if(c=='Escape'||c=='Backspace'){modeBack();return}const m={Digit1:1,Digit2:2,Digit3:3,Numpad1:1,Numpad2:2,Numpad3:3}[c];if(m)setMode(m)}
  else if(state=='select'){
   const n={Digit1:0,Digit2:1,Digit3:2,Digit4:3,Digit5:4,Digit6:5}[c];
   if(n!=null)pickChar(n);
@@ -121,7 +122,7 @@ function menuKey(e){const c=e.code;
  else if(state=='daily')dailyKey(c)
  else if(state=='camp')campKey(c)
  else if(state=='cres')cresKey(c)
- else if(state=='over'){if(c=='KeyR')start();else if(c=='KeyM')state='menu';else if(c=='KeyC')copyReport()}}
+ else if(state=='over'){if(c=='KeyR')start();else if(c=='KeyM'||c=='Escape'||c=='Backspace')state=CAMP?'camp':DAILY?'daily':'menu';else if(c=='KeyC')copyReport()}}
 const WP={pistol:{name:'Pistola',cd:.4,dmg:22,n:1,sp:.08,life:.6,v:700},rifle:{name:'Rifle',cd:.1,dmg:14,n:1,sp:.24,life:.6,v:700},
  shotgun:{name:'Escopeta',cd:.85,dmg:11,n:6,sp:.55,life:.35,v:650},rocket:{name:'Lanzamisiles',cd:1.3,dmg:70,n:1,sp:.04,life:1.6,v:360,boom:80},
  smg:{name:'Subfusil',cd:.07,dmg:9,n:1,sp:.22,life:.55,v:720},sniper:{name:'Francotirador',cd:1.1,dmg:120,n:1,sp:.01,life:.9,v:1100,pl:3},
@@ -377,7 +378,7 @@ function melee(q){
   let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!q.pinned&&Math.abs(da)>1.2)continue;
   dmgZ(z,50*q.dmgM,q);kb(z,dx,dy,90)}
  if(q.pinned){const g=q.pinned;g.pin=null;q.pinned=null;q.imm=2.5;g.stun2=1.4;g.cd=Math.max(g.cd||0,4);dmgZ(g,70*q.dmgM,q);FX.push({x:q.x,y:q.y,R:50,t:.3,T:.3,c:'255,255,255'});banner={t:1.5,txt:'¡Libre!'}}}
-const VER='0.36';
+const VER='0.37';
 const ZN={n:'Infectado',r:'Corredor',t:'Tanque',h:'Cazador',s:'Escupidor',m:'Boomer',w:'Bruja',c:'Carguero',k:'Fumador',a:'Blindado'};
 let lastBy='',RUN=null;
 function zn(z){return z.boss?z.nm:(ZN[z.t]||z.t)}
@@ -1537,7 +1538,7 @@ function drawMode(){
  const M=[['1 Jugador','Tú solo contra la horda','tecla 1'],['1 Jugador + compañero','Un segundo personaje (IA) te sigue y dispara','tecla 2'],['2 Jugadores','Pantalla compartida: J1 y J2','tecla 3']];
  M.forEach((m,i)=>{const x=(W-850)/2+i*290;ctx.fillStyle='#22262e';rrp(x,170,270,150,12);ctx.strokeStyle=i==mode-1?'#ffd54f':'#778';ctx.lineWidth=2;rrs(x,170,270,150,12);
   ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText(m[0],x+135,215);ctx.fillStyle='#bbb';ctx.font='13px system-ui';wrap(m[1],x+135,245,230);ctx.fillStyle='#888';ctx.fillText(m[2],x+135,300)});
- ctx.fillStyle='#ccc';ctx.font='14px system-ui';ctx.fillText('Toca una opción',W/2,370)}
+ ctx.fillStyle='#ccc';ctx.font='14px system-ui';ctx.fillText('Toca una opción',W/2,370);ctx.fillStyle='rgba(40,46,60,.9)';rrp(24,456,120,40,12);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;rrs(24,456,120,40,12);ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('← Volver',84,481)}
 function selLay(){const n=CHARS.length,g=8,cw=Math.min(172,Math.floor((W-24-(n-1)*g)/n));return{cw,g,x0:(W-(n*cw+(n-1)*g))/2}}
 function drawSelect(){
  const SL=selLay();
@@ -1698,7 +1699,7 @@ function draw0(){
  if(state=='over'){ctx.fillStyle='#000b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#e53935';ctx.font='bold 48px system-ui';ctx.textAlign='center';
   ctx.fillText('HAN CAÍDO',W/2,260);ctx.fillStyle='#eee';ctx.font='20px system-ui';
   ctx.fillText((CAMP?'Oleada '+Math.max(1,wave-CAMP.lv.off)+' de '+CAMP.lv.waves:'Llegaron a la oleada '+wave)+' · Bajas: '+P.reduce((q,p)=>q+p.kills,0),W/2,310);
-  ctx.fillStyle='#ffd54f';ctx.fillText(CAMP?CAMP.lv.n:DAILY&&dRes?'Desafío diario: '+dRes.sc+' pts · mejor de hoy '+dRes.best+(dRes.record&&dRes.sc>=dRes.best?' ★':''):(newRec?'¡Nuevo récord! Oleada '+SAVE.best:'Récord: oleada '+SAVE.best),W/2,338);ctx.fillStyle='#eee';ctx.fillStyle='#ffd54f';ctx.fillText('+'+lastReward+' monedas guardadas (total '+SAVE.bank+')'+(DAILY&&dRes&&dRes.first?' · racha de '+dRes.streak+(dRes.streak>1?' días':' día'):''),W/2,366);ctx.fillStyle='#eee';ctx.fillText('Toca o pulsa R para reintentar · M: menú',W/2,432);{const c=causeTxt();if(c){ctx.fillStyle='#ff8a80';ctx.font='15px system-ui';ctx.fillText(c,W/2,388)}}drawRepBtn(W/2,466)}
+  ctx.fillStyle='#ffd54f';ctx.fillText(CAMP?CAMP.lv.n:DAILY&&dRes?'Desafío diario: '+dRes.sc+' pts · mejor de hoy '+dRes.best+(dRes.record&&dRes.sc>=dRes.best?' ★':''):(newRec?'¡Nuevo récord! Oleada '+SAVE.best:'Récord: oleada '+SAVE.best),W/2,338);ctx.fillStyle='#eee';ctx.fillStyle='#ffd54f';ctx.fillText('+'+lastReward+' monedas guardadas (total '+SAVE.bank+')'+(DAILY&&dRes&&dRes.first?' · racha de '+dRes.streak+(dRes.streak>1?' días':' día'):''),W/2,366);ctx.fillStyle='#eee';ctx.fillText('Toca o pulsa R para reintentar · M: menú',W/2,432);{const c=causeTxt();if(c){ctx.fillStyle='#ff8a80';ctx.font='15px system-ui';ctx.fillText(c,W/2,388)}}drawRepBtn(W/2,466);ctx.fillStyle='rgba(40,46,60,.9)';rrp(24,456,120,40,12);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;rrs(24,456,120,40,12);ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('Menú (M)',84,481)}
 }
 layout();setMap(0);cam.x=(WW-W)/2;cam.y=(WH-H/KY)/2;
 let last=performance.now();
