@@ -1,0 +1,42 @@
+DEAD ZONE CO-OP - PAQUETE INSTALABLE (PWA)   ·   versión del juego: 0.27
+
+QUÉ HAY ADENTRO
+  index.html            el juego
+  sw.js                 guarda el juego para jugar sin internet y detecta versiones nuevas
+  manifest.webmanifest  nombre, íconos y pantalla completa horizontal
+  icon-*.png            íconos
+
+1) PUBLICARLO (hace falta una dirección web con https; es gratis)
+
+  Opción fácil: Netlify Drop
+    - Entrá a https://app.netlify.com/drop
+    - Arrastrá la carpeta "dead-zone-pwa" (descomprimida) a la página.
+    - Te da una dirección tipo https://algo.netlify.app. Esa es la que compartís.
+
+  Opción GitHub Pages
+    - Creá un repositorio nuevo, subí los archivos de la carpeta (sin la carpeta en sí).
+    - En Settings > Pages elegí la rama main y la carpeta raíz.
+    - La dirección queda https://tuusuario.github.io/nombre-del-repo/
+
+  Ojo: cualquiera que tenga la dirección puede jugar. Si querés más privacidad, no la publiques en redes.
+
+2) INSTALARLO
+
+  Android (Chrome): abrí la dirección y tocá "Instalar app" (aparece en el menú del juego y en el menú de Chrome).
+  iPhone (Safari): botón Compartir > "Agregar a pantalla de inicio".
+  El ícono queda como cualquier app y se abre a pantalla completa y en horizontal.
+
+3) ACTUALIZARLO (cada vez que hay cambios)
+
+  - Te paso el paquete nuevo. Reemplazás los archivos en el mismo lugar (misma dirección web).
+    Netlify: en la pestaña Deploys, arrastrá la carpeta nueva.
+    GitHub: subí los archivos pisando los anteriores.
+  - Tus amigos no reinstalan nada. La próxima vez que abran el juego con internet, en el menú
+    aparece "Hay una versión nueva · Tocá para actualizar". Al tocarlo se recarga con lo último.
+    Si no lo tocan, se actualiza solo la siguiente vez que abran la app.
+  - El número de versión (vX.XX) está abajo a la derecha del menú, para comprobar que tienen la última.
+  - El progreso (monedas, mejoras, estrellas) se conserva mientras la dirección web no cambie.
+    Si cambiás de dirección, cada uno empieza de cero.
+
+4) PROBARLO EN LA COMPU (opcional)
+  Dentro de la carpeta: python3 -m http.server 8000  y abrí http://localhost:8000
