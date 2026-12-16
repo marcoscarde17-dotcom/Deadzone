@@ -1,4 +1,4 @@
-DEAD ZONE CO-OP - PAQUETE INSTALABLE (PWA)   ·   versión del juego: 0.27
+DEAD ZONE CO-OP - PAQUETE INSTALABLE (PWA)   ·   versión del juego: 0.106
 
 QUÉ HAY ADENTRO
   index.html            el juego
@@ -8,15 +8,20 @@ QUÉ HAY ADENTRO
 
 1) PUBLICARLO (hace falta una dirección web con https; es gratis)
 
-  Opción fácil: Netlify Drop
-    - Entrá a https://app.netlify.com/drop
-    - Arrastrá la carpeta "dead-zone-pwa" (descomprimida) a la página.
-    - Te da una dirección tipo https://algo.netlify.app. Esa es la que compartís.
+  Los íconos .png NO se instalan desde los archivos del celular: se convierten en el ícono de la app
+  recién cuando abrís la dirección web https y tocás "Instalar app".
 
-  Opción GitHub Pages
-    - Creá un repositorio nuevo, subí los archivos de la carpeta (sin la carpeta en sí).
-    - En Settings > Pages elegí la rama main y la carpeta raíz.
-    - La dirección queda https://tuusuario.github.io/nombre-del-repo/
+  Desde el celular (GitHub Pages, funciona con los archivos sueltos)
+    1. En Chrome, entrá a github.com y creá una cuenta. Menú de Chrome > "Sitio para computadoras" ayuda.
+    2. Nuevo repositorio (+ > New repository): nombre "deadzone", marcá Public, Create.
+    3. Tocá "uploading an existing file" (o Add file > Upload files).
+    4. Elegí TODOS los archivos a la vez: index.html, sw.js, manifest.webmanifest y los 3 icon-*.png.
+    5. Abajo tocá "Commit changes".
+    6. Settings > Pages > Branch: main, carpeta /(root) > Save.
+    7. Esperá 1 o 2 minutos. La dirección queda https://TUUSUARIO.github.io/deadzone/
+
+  Desde una computadora (más rápido)
+    - Netlify Drop: https://app.netlify.com/drop  (arrastrá la carpeta o el zip) y te da la dirección.
 
   Ojo: cualquiera que tenga la dirección puede jugar. Si querés más privacidad, no la publiques en redes.
 
@@ -28,9 +33,9 @@ QUÉ HAY ADENTRO
 
 3) ACTUALIZARLO (cada vez que hay cambios)
 
-  - Te paso el paquete nuevo. Reemplazás los archivos en el mismo lugar (misma dirección web).
-    Netlify: en la pestaña Deploys, arrastrá la carpeta nueva.
-    GitHub: subí los archivos pisando los anteriores.
+  - Te paso el paquete nuevo. Solo cambian index.html y sw.js: subí esos dos archivos pisando los anteriores.
+    GitHub: Add file > Upload files > elegí index.html y sw.js > Commit changes (los reemplaza).
+    Netlify: en Deploys, arrastrá la carpeta nueva.
   - Tus amigos no reinstalan nada. La próxima vez que abran el juego con internet, en el menú
     aparece "Hay una versión nueva · Tocá para actualizar". Al tocarlo se recarga con lo último.
     Si no lo tocan, se actualiza solo la siguiente vez que abran la app.
