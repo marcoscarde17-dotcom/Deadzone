@@ -1,4 +1,4 @@
-DEAD ZONE CO-OP - PAQUETE INSTALABLE (PWA)   ·   versión del juego: 0.119
+DEAD ZONE CO-OP - PAQUETE INSTALABLE (PWA)   ·   versión del juego: 0.120
 
 QUÉ HAY ADENTRO
   index.html            el juego
